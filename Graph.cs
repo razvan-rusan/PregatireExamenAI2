@@ -85,7 +85,7 @@ namespace PregatireExamenAI2
                             {
                                 if (IsEdge(i, j))
                                 {
-                                    if (firstTime) k = MathF.Pow((Util.Dist(nodes![i], nodes[j]) - weights[i, j]), 2f) / proportionalityDenominator;
+                                    if (firstTime) { k = MathF.Pow((Util.Dist(nodes![i], nodes[j]) - weights[i, j]), 2f) / proportionalityDenominator; firstTime = false; }
                                     else
                                     {
                                         sumOfDifferences += MathF.Pow((Util.Dist(nodes![i], nodes[j]) - weights[i, j]), 2f) % k;

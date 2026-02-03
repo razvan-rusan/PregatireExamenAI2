@@ -7,7 +7,7 @@ namespace PregatireExamenAI2
         #region GeneticAlgorithmVariables
         const Approach fitnessApproach = Approach.byNaive;
         Graph[]? population;
-        const int populationSize = 1_000, epochCount = 10_000;
+        const int populationSize = 1_000, epochCount = 1_000;
         Graph? mostFitSpecimen;
         #endregion
 
@@ -68,7 +68,7 @@ namespace PregatireExamenAI2
             for (int i = 0; i < epochCount; i++)
             {
                 int j = (epochCount - i) >= 1 ? epochCount - i : 1;
-                Iterate(topN: 10, amt: 100);
+                Iterate(topN: 10, amt: 400);
                 listBox1.Items.Add($"Average fitness: {averageFitness():N2}");
             }
             mostFitSpecimen=population!.OrderByDescending(g => g.Fitness(fitnessApproach)).ToArray()[0];            
@@ -80,7 +80,7 @@ namespace PregatireExamenAI2
         }
         private void LoadGraph() {
             Graph.proportionalityDenominator = Util.Gcd(pictureBox1.Width, pictureBox1.Height);
-            TextReader reader = new StreamReader(@"../../../data.txt");
+            TextReader reader = new StreamReader(@"../../../data2.txt");
             int n = int.Parse(reader.ReadLine()!);
             graph = new Graph(n, pictureBox1.Width, pictureBox1.Height, true);
             for (string? line = reader.ReadLine(); line != null; line = reader.ReadLine()) { 
@@ -88,7 +88,7 @@ namespace PregatireExamenAI2
                     ? (int.Parse(parts[0]), int.Parse(parts[1]), float.Parse(parts[2]))
                     : throw new FormatException("Invalid line format");
                 graph[e1, e2] = w;
-            }
+            }       
         }
         private void DrawGraph(in Graph someGraph) {
             using Pen pen = new(Color.Black, 7);
