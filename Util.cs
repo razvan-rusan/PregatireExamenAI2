@@ -15,5 +15,10 @@ namespace PregatireExamenAI2
             while (b != 0) (a, b) = (b, a % b);
             return a;
         }
+
+        static public float Remap(float value, float inpLo, float inpHi, float outLo, float outHi)
+        {
+            return (value - inpLo) / (inpHi - inpLo) * (outHi - outLo) + outLo;
+        }
     }
 }
